@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthquake Information - Flora Alert</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: white; }
+    nav { background: #1a1a1a; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #333; }
+    nav h1 { font-size: 1.2rem; color: white; }
+    nav a { color: #aaa; text-decoration: none; font-size: 0.85rem; }
+    nav a:hover { color: white; }
+    .hero { background: #1a1200; border-bottom: 2px solid #b45309; text-align: center; padding: 60px 2rem; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero p { color: #aaa; }
+    .content { max-width: 800px; margin: 0 auto; padding: 3rem 2rem; }
+    .info-card { background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .info-card h2 { color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem; }
+    .info-card p { color: #aaa; line-height: 1.8; margin-bottom: 0.5rem; }
+    .info-card ul { color: #aaa; line-height: 2; padding-left: 1.2rem; }
+    .dch-box { background: #450a0a; border: 2px solid #dc2626; border-radius: 10px; padding: 2rem; text-align: center; margin: 1rem 0; }
+    .dch-box h2 { color: #dc2626; font-size: 1.5rem; margin-bottom: 1rem; }
+    .dch-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    .dch-step { background: #1a1a1a; border-radius: 8px; padding: 1rem; }
+    .dch-step .num { font-size: 2rem; margin-bottom: 0.3rem; }
+    .dch-step h3 { color: #dc2626; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .dch-step p { font-size: 0.78rem; color: #aaa; }
+    .back-btn { display: inline-block; margin-top: 2rem; background: #b45309; color: white; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid #333; color: #555; font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>🚨 Flora Alert System</h1>
+    <a href="index.html">← Back to Home</a>
+  </nav>
+  <div class="hero">
+    <h1>🏚️ Earthquake Information</h1>
+    <p>Intensity scale, what to do, and safety tips for Flora, Apayao</p>
+  </div>
+  <div class="content">
+    <div class="dch-box">
+      <h2>⚠️ During an Earthquake — DROP, COVER, HOLD!</h2>
+      <div class="dch-steps">
+        <div class="dch-step"><div class="num">⬇️</div><h3>DROP</h3><p>Get on your hands and knees immediately</p></div>
+        <div class="dch-step"><div class="num">🛡️</div><h3>COVER</h3><p>Get under a sturdy table or cover your head</p></div>
+        <div class="dch-step"><div class="num">✋</div><h3>HOLD ON</h3><p>Hold on until shaking stops completely</p></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h2>📊 PHIVOLCS Earthquake Intensity Scale</h2>
+      <p>🟢 <strong>Intensity 1-2:</strong> Scarcely perceptible — no action needed</p>
+      <p>🟡 <strong>Intensity 3-4:</strong> Weak to moderately strong — stay calm, move away from shelves</p>
+      <p>🟠 <strong>Intensity 5-6:</strong> Strong — Drop, Cover, Hold. Expect minor damage</p>
+      <p>🔴 <strong>Intensity 7-8:</strong> Very destructive — Major damage possible. Evacuate after shaking</p>
+      <p>🔴 <strong>Intensity 9-10:</strong> Devastating — Widespread destruction. Evacuate immediately</p>
+    </div>
+    <div class="info-card">
+      <h2>🏠 Before an Earthquake</h2>
+      <ul>
+        <li>Secure heavy furniture to walls</li>
+        <li>Know safe spots in every room</li>
+        <li>Prepare emergency kit with food, water, medicines</li>
+        <li>Know how to turn off gas, water and electricity</li>
+        <li>Identify safe open areas near your home</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>✅ After an Earthquake</h2>
+      <ul>
+        <li>Check yourself and others for injuries</li>
+        <li>Expect aftershocks — stay alert</li>
+        <li>Check for gas leaks — do NOT use lighters or matches</li>
+        <li>Do NOT use elevators</li>
+        <li>Stay away from damaged buildings</li>
+        <li>Report injuries to MDRRMO: 0918-497-6457</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>📞 Emergency Contact</h2>
+      <p>MDRRMO Flora: 0918-497-6457 (Smart)</p>
+      <p>MDRRMO Flora: 0915-705-7689 (Globe/TM)</p>
+      <p>Flora Municipal Hall: 0962-385-9141</p>
+      <p>National Emergency: 911</p>
+    </div>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+  <footer><p>Flora Calamity Alert System 🇵🇭 — Municipality of Flora, Apayao</p></footer>
+</body>
+</html>

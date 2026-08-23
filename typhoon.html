@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typhoon Information - Flora Alert</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: white; }
+    nav { background: #1a1a1a; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #333; }
+    nav h1 { font-size: 1.2rem; color: white; }
+    nav a { color: #aaa; text-decoration: none; font-size: 0.85rem; }
+    nav a:hover { color: white; }
+    .hero { background: #1a0a2e; border-bottom: 2px solid #7c3aed; text-align: center; padding: 60px 2rem; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero p { color: #aaa; }
+    .content { max-width: 800px; margin: 0 auto; padding: 3rem 2rem; }
+    .info-card { background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .info-card h2 { color: #a78bfa; margin-bottom: 1rem; font-size: 1.2rem; }
+    .info-card p { color: #aaa; line-height: 1.8; margin-bottom: 0.5rem; }
+    .info-card ul { color: #aaa; line-height: 2; padding-left: 1.2rem; }
+    .signal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .signal-item { padding: 1rem; border-radius: 8px; text-align: center; }
+    .s1 { background: #052e16; border: 1px solid #16a34a; }
+    .s2 { background: #422006; border: 1px solid #d97706; }
+    .s3 { background: #431407; border: 1px solid #ea580c; }
+    .s4 { background: #450a0a; border: 1px solid #dc2626; }
+    .s5 { background: #2d0a0a; border: 1px solid #991b1b; }
+    .signal-item h3 { font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .signal-item p { font-size: 0.75rem; color: #aaa; }
+    .back-btn { display: inline-block; margin-top: 2rem; background: #7c3aed; color: white; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid #333; color: #555; font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>🚨 Flora Alert System</h1>
+    <a href="index.html">← Back to Home</a>
+  </nav>
+  <div class="hero">
+    <h1>🌀 Typhoon Information</h1>
+    <p>Signal levels, preparation tips, and safety guidelines for Flora, Apayao</p>
+  </div>
+  <div class="content">
+    <div class="info-card">
+      <h2>🌀 PAGASA Typhoon Signal Levels</h2>
+      <div class="signal-grid">
+        <div class="signal-item s1"><h3 style="color:#16a34a;">SIGNAL 1</h3><p>Winds 30-60 kph. Minimal threat. Stay alert.</p></div>
+        <div class="signal-item s2"><h3 style="color:#d97706;">SIGNAL 2</h3><p>Winds 60-100 kph. Moderate threat. Prepare.</p></div>
+        <div class="signal-item s3"><h3 style="color:#ea580c;">SIGNAL 3</h3><p>Winds 100-185 kph. High threat. Be ready.</p></div>
+        <div class="signal-item s4"><h3 style="color:#dc2626;">SIGNAL 4</h3><p>Winds 185-220 kph. Very destructive. Evacuate!</p></div>
+        <div class="signal-item s5"><h3 style="color:#991b1b;">SIGNAL 5</h3><p>Winds 220+ kph. Catastrophic. Leave now!</p></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h2>🏠 Before a Typhoon</h2>
+      <ul>
+        <li>Stock up on food, water and medicines for 3 days</li>
+        <li>Secure loose objects outside your home</li>
+        <li>Reinforce windows and doors</li>
+        <li>Charge all phones and power banks</li>
+        <li>Keep important documents in waterproof bag</li>
+        <li>Know your evacuation route and center</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>🌀 During a Typhoon</h2>
+      <ul>
+        <li>Stay indoors and away from windows</li>
+        <li>Do NOT go outside during the eye of the storm</li>
+        <li>Turn off electricity if flooding starts</li>
+        <li>Listen to battery-powered radio for updates</li>
+        <li>If ordered to evacuate — leave immediately</li>
+        <li>Call MDRRMO: 0918-497-6457 if in danger</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>✅ After a Typhoon</h2>
+      <ul>
+        <li>Wait for all-clear signal before going outside</li>
+        <li>Watch out for damaged power lines</li>
+        <li>Avoid flooded areas — water may be contaminated</li>
+        <li>Document and report damage to local authorities</li>
+        <li>Help neighbors especially elderly and children</li>
+        <li>Boil water before drinking</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>📞 Emergency Contact</h2>
+      <p>MDRRMO Flora: 0918-497-6457 (Smart)</p>
+      <p>MDRRMO Flora: 0915-705-7689 (Globe/TM)</p>
+      <p>Flora Municipal Hall: 0962-385-9141</p>
+      <p>National Emergency: 911</p>
+    </div>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+  <footer><p>Flora Calamity Alert System 🇵🇭 — Municipality of Flora, Apayao</p></footer>
+</body>
+</html>

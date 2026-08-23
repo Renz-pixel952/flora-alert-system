@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flora Calamity Alert System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: white; }
+    nav {
+      background: #1a1a1a; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid #333;
+    }
+    nav h1 { font-size: 1.2rem; color: white; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #aaa; text-decoration: none; font-size: 0.85rem; }
+    nav a:hover { color: white; }
+    .hero {
+      text-align: center; padding: 60px 2rem;
+      background: #1a1a1a; border-bottom: 2px solid #333;
+    }
+    .hero h2 { font-size: 1rem; color: #aaa; margin-bottom: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { color: #aaa; font-size: 0.95rem; }
+    .alert-box { max-width: 600px; margin: 3rem auto; padding: 2rem; border-radius: 12px; text-align: center; }
+    .alert-low { background: #052e16; border: 2px solid #16a34a; }
+    .alert-medium { background: #422006; border: 2px solid #d97706; }
+    .alert-high { background: #431407; border: 2px solid #ea580c; }
+    .alert-critical { background: #450a0a; border: 2px solid #dc2626; animation: pulse 1.5s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .alert-level { font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem; }
+    .level-low { color: #16a34a; }
+    .level-medium { color: #d97706; }
+    .level-high { color: #ea580c; }
+    .level-critical { color: #dc2626; }
+    .alert-message { font-size: 1.1rem; color: #ddd; margin-bottom: 1rem; }
+    .alert-desc { font-size: 0.9rem; color: #aaa; line-height: 1.6; }
+    .section { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+    .section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #ddd; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .card {
+      background: #1a1a1a; border: 1px solid #333; border-radius: 10px;
+      padding: 1.5rem; text-align: center; text-decoration: none; color: white;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: #555; transform: translateY(-3px); }
+    .card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.8rem; color: #aaa; }
+    .level-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .level-btn { padding: 1rem; border-radius: 8px; text-align: center; font-weight: bold; font-size: 0.9rem; cursor: pointer; border: none; }
+    .btn-low { background: #052e16; color: #16a34a; border: 1px solid #16a34a; }
+    .btn-medium { background: #422006; color: #d97706; border: 1px solid #d97706; }
+    .btn-high { background: #431407; color: #ea580c; border: 1px solid #ea580c; }
+    .btn-critical { background: #450a0a; color: #dc2626; border: 1px solid #dc2626; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid #333; color: #555; font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>🚨 Flora Alert System</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="evacuation.html">Evacuation</a></li>
+      <li><a href="hotlines.html">Hotlines</a></li>
+    </ul>
+  </nav>
+  <div class="hero">
+    <h2>Flora, Apayao — MDRRMO</h2>
+    <h1>Calamity Alert System</h1>
+    <p>Real-time alert levels for the Municipality of Flora, Apayao</p>
+  </div>
+  <div class="section">
+    <h2>⚠️ Current Alert Level</h2>
+    <div class="alert-box alert-medium" id="alertBox">
+      <div class="alert-level level-medium" id="alertLevel">MEDIUM</div>
+      <div class="alert-message" id="alertMessage">Stay Alert — Monitor the Situation</div>
+      <div class="alert-desc" id="alertDesc">Prepare emergency bags. Stay tuned to local announcements. Avoid unnecessary travel. Check on elderly neighbors.</div>
+    </div>
+    <h2 style="margin-top:2rem;">🔄 Update Alert Level</h2>
+    <p style="color:#aaa; font-size:0.85rem; margin-bottom:1rem;">For MDRRMO use — tap to update current alert level:</p>
+    <div class="level-buttons">
+      <button class="level-btn btn-low" onclick="setAlert('low')">🟢 LOW</button>
+      <button class="level-btn btn-medium" onclick="setAlert('medium')">🟡 MEDIUM</button>
+      <button class="level-btn btn-high" onclick="setAlert('high')">🟠 HIGH</button>
+      <button class="level-btn btn-critical" onclick="setAlert('critical')">🔴 CRITICAL</button>
+    </div>
+  </div>
+  <div class="section">
+    <h2>🌪️ Calamity Information</h2>
+    <div class="cards">
+      <a href="flood.html" class="card"><div class="icon">🌊</div><h3>Flood</h3><p>Warning levels, safety tips, and what to do during flooding</p></a>
+      <a href="typhoon.html" class="card"><div class="icon">🌀</div><h3>Typhoon</h3><p>Signal levels, preparation tips, and safety guidelines</p></a>
+      <a href="earthquake.html" class="card"><div class="icon">🏚️</div><h3>Earthquake</h3><p>Intensity scale, drop-cover-hold, and after quake tips</p></a>
+    </div>
+  </div>
+  <div class="section">
+    <h2>📋 Quick Links</h2>
+    <div class="cards">
+      <a href="evacuation.html" class="card"><div class="icon">🏫</div><h3>Evacuation Centers</h3><p>Flora Gymnasium and FNHS Gym locations</p></a>
+      <a href="hotlines.html" class="card"><div class="icon">📞</div><h3>Emergency Hotlines</h3><p>MDRRMO, PNP, BFP and Municipal Hall numbers</p></a>
+    </div>
+  </div>
+  <footer>
+    <p>Flora Calamity Alert System 🇵🇭 — Municipality of Flora, Apayao</p>
+    <p style="margin-top:0.4rem;">Made by Renz — BSIT Student</p>
+  </footer>
+  <script>
+    function setAlert(level) {
+      const box = document.getElementById('alertBox');
+      const levelText = document.getElementById('alertLevel');
+      const message = document.getElementById('alertMessage');
+      const desc = document.getElementById('alertDesc');
+      box.className = 'alert-box';
+      if (level === 'low') {
+        box.classList.add('alert-low');
+        levelText.className = 'alert-level level-low';
+        levelText.textContent = 'LOW';
+        message.textContent = 'Situation is Normal — Stay Informed';
+        desc.textContent = 'No immediate threat. Continue normal activities but stay updated with local news and announcements from MDRRMO Flora.';
+      } else if (level === 'medium') {
+        box.classList.add('alert-medium');
+        levelText.className = 'alert-level level-medium';
+        levelText.textContent = 'MEDIUM';
+        message.textContent = 'Stay Alert — Monitor the Situation';
+        desc.textContent = 'Prepare emergency bags. Stay tuned to local announcements. Avoid unnecessary travel. Check on elderly neighbors.';
+      } else if (level === 'high') {
+        box.classList.add('alert-high');
+        levelText.className = 'alert-level level-high';
+        levelText.textContent = 'HIGH';
+        message.textContent = 'High Risk — Prepare to Evacuate';
+        desc.textContent = 'Get your emergency bags ready. Know your nearest evacuation center. Wait for official evacuation order from MDRRMO Flora.';
+      } else if (level === 'critical') {
+        box.classList.add('alert-critical');
+        levelText.className = 'alert-level level-critical';
+        levelText.textContent = 'CRITICAL';
+        message.textContent = '🚨 EVACUATE NOW — Immediate Danger!';
+        desc.textContent = 'EVACUATE IMMEDIATELY! Proceed to Flora Gymnasium or FNHS Gym. Call MDRRMO: 0918-497-6457. Do NOT wait!';
+      }
+    }
+  </script>
+</body>
+</html>
